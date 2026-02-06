@@ -1,0 +1,321 @@
+:root {
+  --bg: #0b0f1a;
+  --card: rgba(255,255,255,0.06);
+  --primary: #6c7cff;
+  --accent: #00e5ff;
+  --text: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.info-box {
+  background: rgba(255,255,255,0.08); /* خلفية شفافة */
+  backdrop-filter: blur(10px);         /* ضبابية خلفية */
+  padding: 25px 30px;                  /* حشوة داخلية */
+  border-radius: 18px;                 /* زوايا مستديرة */
+  box-shadow: 0 0 25px rgba(28, 205, 232, 0.15); /* Shadow خفيف */
+  max-width: 800px;                    /* عرض محدود */
+  margin: 30px auto;                   /* توسيط */
+  transition: 0.4s;                    /* حركة سلسة عند hover */
+}
+
+.info-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px rgba(36, 179, 218, 0.3); /* Glow خفيف عند hover */
+}
+
+.section-divider {
+  width: 50%;
+  height: 4px;
+  background: linear-gradient(90deg, #00e5ff, #040454, #cfd8e3);
+  margin: 60px auto;
+  border-radius: 4px;
+  animation: slideGradient 3s linear infinite;
+}
+
+@keyframes slideGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 10%;
+  display: flex;
+  justify-content: space-between;
+  background: rgba(11,15,26,0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: bold;
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at top, #1a1f3a, transparent 60%);
+}
+
+.hero-glass {
+  background: var(--card);
+  padding: 50px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 56px;
+}
+
+.typing {
+  margin-top: 15px;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 120px 10%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* ABOUT */
+.about-text {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.8;
+  color: #cfd3ff;
+}
+
+/* SKILLS */
+.skills-grid {
+  max-width: 700px;
+  margin: auto;
+  display: grid;
+  gap: 25px;
+}
+
+.skill span {
+  display: block;
+  margin-bottom: 6px;
+}
+.skill-item {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 14px;
+  text-align: left;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.skill-name {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.skill-progress {
+  height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  box-shadow: 0 0 15px var(--accent);
+  transition: width 1s ease;
+}
+
+.skill-percent {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  color: var(--accent);
+  opacity: 0;
+  font-weight: 600;
+  transition: opacity 1s ease;
+}
+
+
+.bar {
+  height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+}
+
+.bar div {
+  height: 100%;
+  background: linear-gradient(90deg,var(--primary),var(--accent));
+  border-radius: 10px;
+}
+
+/* PROJECTS */
+.projects {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  width: 320px;
+  background: var(--card);
+  padding: 25px;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  filter: grayscale(10%);
+}
+.project-card:hover img {
+  filter: grayscale(0%);
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 40px rgba(0,229,255,0.15);
+}
+
+.project-card span {
+  display: block;
+  margin-top: 15px;
+  color: var(--accent);
+}
+
+/* CONTACT */
+.contact-wrapper {
+  display: flex;
+  flex-wrap: wrap;            /* يسمح بالانتقال لأسفل عند الشاشات الضيقة */
+  gap: 30px;                  /* نفس المسافة مثل المشاريع */
+  justify-content: center;    /* توسيط المربعات */
+  align-items: stretch;       /* يجعل كل المربعات بنفس الارتفاع */
+}
+
+.contact-box {
+  width: 320px;               /* نفس عرض project-card */
+  background: rgba(255,255,255,0.07);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,229,255,0.15);
+  transition: 0.4s;
+  display: flex;
+  flex-direction: column;     /* لترتيب محتوى النموذج عموديًا */
+  justify-content: space-between;
+}
+
+.contact-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 40px rgba(0,229,255,0.25);
+}
+
+/* النموذج داخل المربع */
+.contact-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-box input,
+.contact-box textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.945);
+  color: rgb(32, 164, 179);
+  font-size: 16px;
+  resize: none;
+}
+
+.contact-box button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#d9e9eb,#0d8b9a);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.contact-box button:hover {
+  background: linear-gradient(135deg,#0d8b9a,#018c9b);
+}
+
+
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
